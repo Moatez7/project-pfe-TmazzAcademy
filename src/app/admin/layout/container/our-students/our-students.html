@@ -1,0 +1,46 @@
+<!-- our-students.html -->
+
+<div class="page-container">
+  <h2>Our Students</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Lastname</th>
+        <th>Email</th>
+        <th>Tel</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let student of students">
+        <td>{{ student.name }}</td>
+        <td>{{ student.lastname }}</td>
+        <td>{{ student.email }}</td>
+        <td>{{ student.tel }}</td>
+
+        <td class="actions">
+          <button
+            class="detail-btn"
+            (click)="viewStudent(student.id)"
+          >
+            Detail
+          </button>
+
+          <button
+            class="delete-btn"
+            (click)="deleteStudent(student.id)"
+          >
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="students.length === 0">
+    No students found
+  </p>
+</div>

@@ -1,0 +1,52 @@
+/* our-students.scss */
+
+.page-container {
+  padding: 40px;
+
+  h2 {
+    color: #1e293b;
+    margin-bottom: 20px;
+  }
+
+  table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  th {
+    background: #2563eb;
+    color: white;
+    padding: 14px;
+    text-align: left;
+  }
+
+  td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  button {
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  .detail-btn {
+    background: #2563eb;
+  }
+
+  .delete-btn {
+    background: #dc2626;
+  }
+}

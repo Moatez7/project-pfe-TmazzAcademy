@@ -1,0 +1,119 @@
+<!-- students.html -->
+
+<div class="page-container">
+  <h2>New Students</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Lastname</th>
+        <th>Email</th>
+        <th>Tel</th>
+        <th>Reçu Paiement</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let student of students">
+        <td>{{ student.name }}</td>
+        <td>{{ student.lastname }}</td>
+        <td>{{ student.email }}</td>
+        <td>{{ student.tel }}</td>
+        <td>{{ student.recuPaiement }}</td>
+        <td>
+          <button (click)="openPopup(student)">
+            ADD
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="students.length === 0">
+    No students found
+  </p>
+
+  <p>
+    Count: {{ students.length }}
+  </p>
+</div>
+
+<div class="popup-backdrop" *ngIf="showPopup">
+  <div class="popup">
+
+    <button
+      type="button"
+      class="close-btn"
+      (click)="closePopup()"
+    >
+      ×
+    </button>
+
+    <h2>Accept Student</h2>
+
+    <div class="form-group">
+      <label>Name</label>
+      <input
+        type="text"
+        [value]="selectedStudent?.name"
+        disabled
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Lastname</label>
+      <input
+        type="text"
+        [value]="selectedStudent?.lastname"
+        disabled
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input
+        type="text"
+        [value]="selectedStudent?.email"
+        disabled
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Tel</label>
+      <input
+        type="text"
+        [value]="selectedStudent?.tel"
+        disabled
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Reçu Paiement</label>
+      <input
+        type="text"
+        [value]="selectedStudent?.recuPaiement"
+        disabled
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input
+        type="password"
+        [(ngModel)]="password"
+        placeholder="Enter password"
+      />
+    </div>
+
+    <button
+      class="accept-btn"
+      (click)="acceptStudent()"
+      [disabled]="!password || isLoading"
+    >
+      {{ isLoading ? 'Accepting...' : 'Accept' }}
+    </button>
+
+  </div>
+</div>

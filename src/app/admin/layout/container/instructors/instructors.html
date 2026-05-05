@@ -1,0 +1,117 @@
+<div class="page-container">
+  <h2>New Instructors</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Lastname</th>
+        <th>Email</th>
+        <th>Tel</th>
+        <th>Speciality</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let instructor of instructors">
+        <td>{{ instructor.name }}</td>
+        <td>{{ instructor.lastname }}</td>
+        <td>{{ instructor.email }}</td>
+        <td>{{ instructor.tel }}</td>
+        <td>{{ instructor.speciality }}</td>
+        <td>
+          <button (click)="openPopup(instructor)">
+            ADD
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="instructors.length === 0">
+    No instructors found
+  </p>
+
+  <p>
+    Count: {{ instructors.length }}
+  </p>
+</div>
+
+<div class="popup-backdrop" *ngIf="showPopup">
+  <div class="popup">
+
+    <button
+      type="button"
+      class="close-btn"
+      (click)="closePopup()"
+    >
+      ×
+    </button>
+
+    <h2>Accept Instructor</h2>
+
+    <div class="form-group">
+      <label>Name</label>
+      <input
+        type="text"
+        [value]="selectedInstructor?.name"
+        disabled
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Lastname</label>
+      <input
+        type="text"
+        [value]="selectedInstructor?.lastname"
+        disabled
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input
+        type="text"
+        [value]="selectedInstructor?.email"
+        disabled
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Tel</label>
+      <input
+        type="text"
+        [value]="selectedInstructor?.tel"
+        disabled
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Speciality</label>
+      <input
+        type="text"
+        [value]="selectedInstructor?.speciality"
+        disabled
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input
+        type="password"
+        [(ngModel)]="password"
+        placeholder="Enter password"
+      />
+    </div>
+
+    <button
+      class="accept-btn"
+      (click)="acceptInstructor()"
+      [disabled]="!password || isLoading"
+    >
+      {{ isLoading ? 'Accepting...' : 'Accept' }}
+    </button>
+
+  </div>
+</div>
